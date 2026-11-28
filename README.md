@@ -2,7 +2,7 @@
 
 - Felix Dongting Fei · [ORCID 0009-0000-8891-7101](https://orcid.org/0009-0000-8891-7101)
 
-[Preprint (PDF)](preprint.pdf) · Version 1.0.0
+[Preprint (PDF)](preprint.pdf) · Version 1.0.1
 
 ## Author contributions
 

@@ -44,12 +44,12 @@
       "source": "code/make_figures.py",
       "destination": "code/make_figures.py",
       "source_sha256": "8034667b902c26552f4be0977b13e12fb720caca8bad738461e0edcb7788b9c1",
-      "destination_sha256": "6fe03f354cc7bfff9f02e9bcdbed18ba33463dfca8be4f7369d1962477d62a8c",
+      "destination_sha256": "33f211b2ae5f7a0d3eb6d184a68d0bc0911c60713d7022ae254c79b19b9bc314",
       "operation": "portable adaptation",
       "changes": [
-        "OUT=ROOT/'figures'; OUT.mkdir(exist_ok=True) -> OUT=ROOT/'reruns'/'figures'; OUT.mkdir(parents=True,exist_ok=True)"
+        "Redraw both manuscript figures using archived numerical inputs."
       ],
-      "note": "Output routing only; plotting and scientific data unchanged."
+      "note": "Integrated figure revision."
     },
     {
       "source": "code/numerics/certificate_diagnostic.py",

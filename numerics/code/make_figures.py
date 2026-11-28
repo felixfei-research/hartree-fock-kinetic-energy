@@ -1,65 +1,80 @@
-"""Recreate the two manuscript figures from archived numerical data."""
+"""Render manuscript figures from the archived basis and density calculations."""
 from pathlib import Path
-import csv, json
-import numpy as np
+import csv
+import json
 import matplotlib
-matplotlib.use('Agg')
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import SymLogNorm
+import numpy as np
 
-ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'reruns'/'figures'; OUT.mkdir(parents=True,exist_ok=True)
-plt.rcParams.update({'font.size':13,'axes.spines.top':False,
-                     'axes.spines.right':False,'savefig.dpi':220,
-                     'pdf.fonttype':42,'ps.fonttype':42})
-rows=list(csv.DictReader((ROOT/'data/main_basis_table.csv').open()))
-values={r['basis'].lower():1000*float(r['deltaT']) for r in rows}
-fig,axes=plt.subplots(1,2,figsize=(10.3,3.9),gridspec_kw={'width_ratios':[.82,1.18]},layout='constrained')
-ax=axes[0]
-ax.scatter([-1.8],[0],s=230,c='#335f9f',edgecolors='white',zorder=4)
-ax.scatter([1.8]*3,[-2.7,0,2.7],s=110,c='#bd7530',edgecolors='white',zorder=4)
-ax.text(-1.8,.50,'He',ha='center');ax.text(2.25,2.7,'H',va='center')
-ax.text(2.25,0,'H',va='center');ax.text(2.25,-2.7,'H',va='center')
-ax.plot([-1.8,1.8],[0,0],':',lw=1,c='.55')
-ax.annotate('',xy=(1.8,-.65),xytext=(-1.8,-.65),arrowprops={'arrowstyle':'<->','color':'.3'})
-ax.text(0,-1.05,'3.6 bohr',ha='center',fontsize=12)
-ax.axvline(0,c='.7',ls='--',lw=.7)
-ax.set(xlim=(-3.4,3.4),ylim=(-3.6,3.6),xlabel='$x$ (bohr)',ylabel='$y$ (bohr)')
-ax.set_aspect('equal');ax.set_title('(a) Fixed nuclei, two electrons',loc='left',fontsize=13)
-ax=axes[1]
-keys=['cc-pvtz','cc-pvqz','cc-pv5z','he5z_hqz','aug-cc-pvqz']
-ys=[values[k] for k in keys]
-ax.plot([0,1,2],ys[:3],'-o',c='#335f9f',lw=1.5,label='Cardinal sequence')
-ax.scatter([3,4],ys[3:],marker='s',c='#bd7530',s=40,label='Mixed / augmented')
-ax.axhline(0,c='.3',ls='--',lw=1)
-for x,y in enumerate(ys):ax.text(x,y-.55,f'{y:.3f}',ha='center',va='top',fontsize=12)
-ax.set_xticks(range(5),['TZ','QZ','5Z','He 5Z\nH QZ','aug-QZ'])
-ax.set(ylabel=r'$T_{\rm FCI}-T_{\rm RHF}$ (m$E_h$)',ylim=(-18.6,1.5),xlim=(-.5,4.5))
-ax.set_title('(b) Basis dependence at the same geometry',loc='left',fontsize=13)
-ax.legend(frameon=False,loc='upper left',bbox_to_anchor=(.01,.88),fontsize=12)
-fig.savefig(OUT/'basis_and_geometry.pdf');fig.savefig(OUT/'basis_and_geometry.png');plt.close(fig)
+root = Path(__file__).resolve().parents[1]
+out = root / "reruns/figures"
+out.mkdir(parents=True, exist_ok=True)
+plt.rcParams.update({"font.family": "STIXGeneral", "mathtext.fontset": "stix",
+                     "font.size": 14, "axes.linewidth": .8, "axes.spines.top": False,
+                     "axes.spines.right": False, "pdf.fonttype": 42})
+ink, accent = "#252a2e", "#236766"
 
-data=np.load(ROOT/'data/density/density_slice.npz')
-delta=data['n_fci']-data['n_hf'];vmax=float(np.max(abs(delta)))
-meta=json.loads((ROOT/'data/density/density_response.json').read_text());q=meta['quadrature'][-1]
-fig,axes=plt.subplots(1,2,figsize=(10.3,4.5),gridspec_kw={'width_ratios':[1.08,1]},layout='constrained')
-ax=axes[0]
-im=ax.pcolormesh(data['x'],data['y'],delta,shading='auto',cmap='RdBu_r',
-  norm=SymLogNorm(linthresh=5e-4,linscale=.8,vmin=-vmax,vmax=vmax))
-ax.scatter([-1.8,1.8,1.8,1.8],[0,-2.7,0,2.7],marker='+',s=38,c='black',lw=1)
-ax.set(xlabel='$x$ (bohr)',ylabel='$y$ (bohr)',xlim=(-4.2,4.2),ylim=(-4.6,4.6))
-ax.set_aspect('equal');ax.set_title('(a) Density change at $z=0$',loc='left',fontsize=13)
-cb=fig.colorbar(im,ax=ax,shrink=.75,pad=.02)
-cb.set_ticks([-1e-2,-1e-3,0,1e-3,1e-2])
-cb.set_label(r'$n_{\rm FCI}-n_{\rm RHF}$ ($a_0^{-3}$)',fontsize=12)
-ax=axes[1]
-components=np.array([q['same_density_excess'],q['density_relaxation'],meta['delta_T']])*1000
-bars=ax.bar(range(3),components,color=['#bd7530','#335f9f','#404856'],width=.62)
-ax.axhline(0,c='.3',lw=.8)
-for b,y in zip(bars,components):
- ax.text(b.get_x()+b.get_width()/2,y+(1.7 if y>0 else -1.7),f'{y:+.3f}',ha='center',va='bottom' if y>0 else 'top')
-ax.set_xticks(range(3),['Same-density\nkinetic excess','Density\nrelaxation','Total\ndifference'])
-ax.set(ylabel='Kinetic contribution (m$E_h$)',ylim=(-64,51))
-ax.set_title('(b) Weizsäcker decomposition',loc='left',fontsize=13)
-fig.savefig(OUT/'density_mechanism.pdf');fig.savefig(OUT/'density_mechanism.png');plt.close(fig)
-print('Created manuscript figures from archived data.')
+def save(fig, name):
+    for ext in ("pdf", "png"):
+        fig.savefig(out / f"{name}.{ext}", dpi=240)
+    plt.close(fig)
+
+def panel(ax, letter, title):
+    ax.set_title(f"({letter})  {title}", loc="left", pad=9, fontsize=15)
+
+fig, (geom, basis) = plt.subplots(1, 2, figsize=(10.3, 3.9))
+fig.subplots_adjust(left=.08, right=.93, bottom=.19, top=.85, wspace=.58)
+geom.set(aspect="equal", xlim=(-3.25,3.25), ylim=(-3.5,3.5),
+         xticks=[-2,0,2], yticks=[-3,0,3], xlabel="$x$ (bohr)", ylabel="$y$ (bohr)")
+geom.scatter([-1.8],[0],s=100,color=ink)
+geom.scatter([1.8]*3,[-2.7,0,2.7],s=62,facecolors="white",edgecolors=ink)
+geom.text(-1.8,.31,"He",ha="center")
+for y in (-2.7,0,2.7):
+    geom.text(2.15,y,"H",va="center")
+geom.annotate("",xy=(1.8,-.78),xytext=(-1.8,-.78),arrowprops=dict(arrowstyle="<->",lw=.8))
+geom.text(0,-1.05,"3.6 bohr",ha="center",va="top")
+panel(geom,"a","Nuclear geometry")
+with (root/"data/main_basis_table.csv").open() as f:
+    values={r["basis"].lower():1000*float(r["deltaT"]) for r in csv.DictReader(f)}
+keys=["cc-pvtz","cc-pvqz","cc-pv5z","he5z_hqz","aug-cc-pvqz"]
+for i,k in enumerate(keys):
+    x=values[k]
+    basis.plot(x,i,"o" if i<3 else "s",mfc=accent if i<3 else "white",mec=accent,ms=7)
+    basis.annotate(f"{x:.3f}",(x,i),xytext=(8,0),textcoords="offset points",va="center")
+basis.axhline(2.5,color=".72",lw=.7)
+basis.set(yticks=range(5),yticklabels=["cc-pVTZ","cc-pVQZ","cc-pV5Z","He 5Z / H QZ","aug-cc-pVQZ"],
+          ylim=(4.55,-.55),xlim=(-16.5,-10.8),xticks=[-16,-14,-12],
+          xlabel=r"$T_{\rm FCI}-T_{\rm RHF}$ (m$E_h$)")
+basis.tick_params(axis="y",length=0,pad=7)
+basis.spines["left"].set_visible(False)
+panel(basis,"b","Kinetic difference by basis")
+save(fig,"basis_and_geometry")
+
+data=np.load(root/"data/density/density_slice.npz")
+delta=data["n_fci"]-data["n_hf"]
+meta=json.loads((root/"data/density/density_response.json").read_text())
+q=meta["quadrature"][-1]
+fig,(density,energy)=plt.subplots(1,2,figsize=(10.3,4.5))
+fig.subplots_adjust(left=.075,right=.985,bottom=.17,top=.83,wspace=.46)
+vmax=np.max(np.abs(delta))
+im=density.pcolormesh(data["x"],data["y"],delta,cmap="RdBu_r",shading="auto",
+                      rasterized=True,norm=SymLogNorm(5e-4,linscale=.8,vmin=-vmax,vmax=vmax))
+density.plot([-1.8,1.8,1.8,1.8],[0,-2.7,0,2.7],"+",color=ink,ms=7)
+density.set(aspect="equal",xlim=(-4.2,4.2),ylim=(-4.6,4.6),xlabel="$x$ (bohr)",ylabel="$y$ (bohr)")
+cbar=fig.colorbar(im,ax=density,fraction=.045,pad=.04)
+cbar.set_ticks([-.01,-.001,0,.001,.01])
+cbar.ax.tick_params(labelsize=11)
+panel(density,"a",r"$n_{\rm FCI}-n_{\rm RHF}$ at $z=0$ ($a_0^{-3}$)")
+a,b,total=1000*np.array([q["same_density_excess"],q["density_relaxation"],meta["delta_T"]])
+energy.axhline(0,color=".43",lw=.8)
+for i,(base,height) in enumerate([(0,a),(a,b),(0,total)]):
+    energy.bar(i,height,bottom=base,width=.57,color=[accent,"#c8d6d1",ink][i],edgecolor=ink,lw=.7)
+    energy.text(i, base+height/2,f"{height:+.3f}",color="white" if i!=1 else ink,va="center",ha="center",fontsize=13)
+for i,y in enumerate([a,a+b]):
+    energy.plot([i+.285,i+.715],[y,y],color=".5",ls=":",lw=.9)
+energy.set(xticks=range(3),xticklabels=["Same-density\nexcess","Density\nrelaxation","Total"],ylim=(-22,47),
+           ylabel="Cumulative kinetic difference (m$E_h$)")
+panel(energy,"b","Weizsäcker decomposition")
+save(fig,"density_mechanism")
