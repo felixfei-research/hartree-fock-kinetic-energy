@@ -1,0 +1,72 @@
+{
+  "system": "HeH3+3",
+  "R_bohr": 1.8,
+  "b_bohr": 2.7,
+  "basis": "cc-pvqz",
+  "nao": 120,
+  "seed": 2711202607,
+  "E_RHF": -1.9663544540375053,
+  "runs": [
+    {
+      "label": "opposite_spin_45deg",
+      "converged": true,
+      "E": -1.9663544540375009,
+      "E_minus_RHF": 4.440892098500626e-15,
+      "T": 2.729935878181347,
+      "S2": -1.6653345369377348e-15
+    },
+    {
+      "label": "fully_polarized_low_MO",
+      "converged": true,
+      "E": -1.8952351996499308,
+      "E_minus_RHF": 0.0711192543875745,
+      "T": 2.5376535248370042,
+      "S2": 2.0
+    },
+    {
+      "label": "real_low4_0",
+      "converged": false,
+      "E": -1.9663544540374964,
+      "E_minus_RHF": 8.881784197001252e-15,
+      "T": 2.7299358781833014,
+      "S2": 1.1179945857975326e-13
+    },
+    {
+      "label": "real_low4_1",
+      "converged": true,
+      "E": -1.9663544540375053,
+      "E_minus_RHF": 0.0,
+      "T": 2.7299358781834093,
+      "S2": -6.661338147750939e-16
+    },
+    {
+      "label": "complex_low4_0",
+      "converged": true,
+      "E": -1.9663544540375115,
+      "E_minus_RHF": -6.217248937900877e-15,
+      "T": 2.729935878183408,
+      "S2": -1.6653345369377348e-15
+    }
+  ],
+  "scope": "Targeted finite-basis multistart evidence; not a global certificate.",
+  "planned_starts": 6,
+  "completed_runs": 5,
+  "converged_runs": 4,
+  "converged_same_RHF_energy": 3,
+  "higher_triplet_runs": 1,
+  "same_RHF_energy_false_convergence_flag": 1,
+  "unfinished_starts": [
+    {
+      "label": "complex_low4_1",
+      "status": "stopped before final result",
+      "reason": "More than five minutes since the last completed start; the extra multistart had low marginal scientific value. No final energy or convergence claim is assigned."
+    }
+  ],
+  "complete": false,
+  "no_lower_energy_observed_in_completed_runs": true,
+  "convergence_tolerances": {
+    "energy": 1e-13,
+    "orbital_gradient": 1e-09
+  },
+  "program_default_note": "The portable program defaults to reproducing the first five starts; --starts 6 includes the unfinished sixth start."
+}

@@ -1,0 +1,5 @@
+$ git -C .lake/packages/LeanSearchClient rev-parse HEAD
+99657ad92e23804e279f77ea6dbdeebaa1317b98
+
+EXIT_CODE=0
+ELAPSED_SECONDS=0.0014933920028852299

@@ -1,0 +1,5 @@
+$ git -C .lake/packages/plausible rev-parse HEAD
+dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+
+EXIT_CODE=0
+ELAPSED_SECONDS=0.0018511550006223843

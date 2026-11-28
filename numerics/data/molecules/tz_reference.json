@@ -1,0 +1,33 @@
+{
+  "R_bohr": 1.8,
+  "b_bohr": 2.7,
+  "basis": "cc-pvtz",
+  "reference_E": -2.0102435019491836,
+  "reference_T": 2.716717603628436,
+  "reference_deltaT": -0.015983345098097956,
+  "E_HF": -1.9635647713446307,
+  "T_HF": 2.7327009487265297,
+  "HF_spin_hessian": 0.02814072860441571,
+  "provenance": {
+    "source_basename": "lowZ_methods.jsonl",
+    "source_sha256": "dd8e779534c860d5d6165e18903c9e84090bc8411fd12ba0dd6036e7c8fc346d",
+    "source_record_index_zero_based": 5,
+    "selection": {
+      "R_bohr": 1.8,
+      "b_bohr": 2.7,
+      "basis": "cc-pvtz"
+    },
+    "retained_fields": [
+      "R_bohr",
+      "b_bohr",
+      "basis",
+      "reference_E",
+      "reference_T",
+      "reference_deltaT",
+      "E_HF",
+      "T_HF",
+      "HF_spin_hessian"
+    ],
+    "note": "Exact selected fields from one historical record; no MP2 or CASSCF benchmark data are part of this public reference."
+  }
+}

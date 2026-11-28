@@ -1,0 +1,202 @@
+{
+  "system": "HeH3+3",
+  "R_bohr": 1.8,
+  "b_bohr": 2.7,
+  "basis": "cc-pvtz",
+  "seed": 27112026,
+  "note": "Numerical multistart only; not a global optimality proof.",
+  "runs": [
+    {
+      "start": 0,
+      "complex_initial": false,
+      "converged": true,
+      "energy": -1.9635647713446236,
+      "kinetic": 2.7327009486490237,
+      "S2": 1.9984014443252818e-15
+    },
+    {
+      "start": 1,
+      "complex_initial": false,
+      "converged": true,
+      "energy": -1.9635647713446254,
+      "kinetic": 2.7327009486239855,
+      "S2": 2.9976021664879227e-15
+    },
+    {
+      "start": 2,
+      "complex_initial": false,
+      "converged": true,
+      "energy": -1.9635647713446254,
+      "kinetic": 2.7327009486197493,
+      "S2": 1.2989609388114332e-14
+    },
+    {
+      "start": 3,
+      "complex_initial": false,
+      "converged": true,
+      "energy": -1.9635647713446236,
+      "kinetic": 2.7327009486170013,
+      "S2": 1.1324274851176597e-14
+    },
+    {
+      "start": 4,
+      "complex_initial": false,
+      "converged": true,
+      "energy": -1.9635647713446254,
+      "kinetic": 2.7327009485623757,
+      "S2": 2.4480417692984702e-14
+    },
+    {
+      "start": 5,
+      "complex_initial": false,
+      "converged": true,
+      "energy": -1.9635647713446254,
+      "kinetic": 2.7327009485764555,
+      "S2": 3.1086244689504383e-15
+    },
+    {
+      "start": 6,
+      "complex_initial": false,
+      "converged": true,
+      "energy": -1.9635647713446271,
+      "kinetic": 2.732700948492767,
+      "S2": 2.0095036745715333e-14
+    },
+    {
+      "start": 7,
+      "complex_initial": false,
+      "converged": true,
+      "energy": -1.9635647713446227,
+      "kinetic": 2.7327009486215847,
+      "S2": 1.915134717478395e-14
+    },
+    {
+      "start": 8,
+      "complex_initial": false,
+      "converged": true,
+      "energy": -1.9635647713446236,
+      "kinetic": 2.7327009485699625,
+      "S2": 1.837419105754634e-14
+    },
+    {
+      "start": 9,
+      "complex_initial": false,
+      "converged": true,
+      "energy": -1.96356477134462,
+      "kinetic": 2.7327009487238696,
+      "S2": 1.5892842597509116e-13
+    },
+    {
+      "start": 10,
+      "complex_initial": false,
+      "converged": true,
+      "energy": -1.9635647713446271,
+      "kinetic": 2.7327009486930534,
+      "S2": 9.026113190202523e-14
+    },
+    {
+      "start": 11,
+      "complex_initial": false,
+      "converged": true,
+      "energy": -1.9635647713446254,
+      "kinetic": 2.732700948536103,
+      "S2": 2.5202062658991053e-14
+    },
+    {
+      "start": 12,
+      "complex_initial": true,
+      "converged": true,
+      "energy": -1.963564771344629,
+      "kinetic": 2.7327009488329885,
+      "S2": 1.1102230246251565e-14
+    },
+    {
+      "start": 13,
+      "complex_initial": true,
+      "converged": true,
+      "energy": -1.9635647713446192,
+      "kinetic": 2.7327009487243226,
+      "S2": 1.887379141862766e-14
+    },
+    {
+      "start": 14,
+      "complex_initial": true,
+      "converged": true,
+      "energy": -1.9635647713446183,
+      "kinetic": 2.7327009487666616,
+      "S2": 1.2617684674864904e-13
+    },
+    {
+      "start": 15,
+      "complex_initial": true,
+      "converged": true,
+      "energy": -1.9635647713446156,
+      "kinetic": 2.7327009487128504,
+      "S2": 1.3655743202889425e-14
+    },
+    {
+      "start": 16,
+      "complex_initial": true,
+      "converged": true,
+      "energy": -1.9635647713446218,
+      "kinetic": 2.7327009488445295,
+      "S2": 5.306866057708248e-14
+    },
+    {
+      "start": 17,
+      "complex_initial": true,
+      "converged": true,
+      "energy": -1.9635647713446307,
+      "kinetic": 2.7327009487972926,
+      "S2": -4.440892098500626e-16
+    },
+    {
+      "start": 18,
+      "complex_initial": true,
+      "converged": true,
+      "energy": -1.9635647713446298,
+      "kinetic": 2.7327009487355736,
+      "S2": 5.995204332975845e-15
+    },
+    {
+      "start": 19,
+      "complex_initial": true,
+      "converged": true,
+      "energy": -1.9635647713446334,
+      "kinetic": 2.732700948944067,
+      "S2": 4.785061236134425e-14
+    },
+    {
+      "start": 20,
+      "complex_initial": true,
+      "converged": true,
+      "energy": -1.9635647713446351,
+      "kinetic": 2.7327009488412206,
+      "S2": -1.3322676295501878e-15
+    },
+    {
+      "start": 21,
+      "complex_initial": true,
+      "converged": true,
+      "energy": -1.9635647713446227,
+      "kinetic": 2.7327009488178593,
+      "S2": 6.644684802381562e-14
+    },
+    {
+      "start": 22,
+      "complex_initial": true,
+      "converged": true,
+      "energy": -1.9635647713446254,
+      "kinetic": 2.7327009488621914,
+      "S2": 1.2045919817182948e-14
+    },
+    {
+      "start": 23,
+      "complex_initial": true,
+      "converged": true,
+      "energy": -1.9635647713446067,
+      "kinetic": 2.732700948790782,
+      "S2": 6.039613253960852e-14
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+$ git -C .lake/packages/mathlib rev-parse HEAD
+f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+
+EXIT_CODE=0
+ELAPSED_SECONDS=0.0013852039992343634

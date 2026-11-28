@@ -1,0 +1,4 @@
+$ git -C .lake/packages/batteries diff --name-only HEAD
+
+EXIT_CODE=0
+ELAPSED_SECONDS=0.0021169639949221164

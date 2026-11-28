@@ -1,0 +1,5 @@
+$ git -C .lake/packages/proofwidgets rev-parse HEAD
+556caed0eadb7901e068131d1be208dd907d07a2
+
+EXIT_CODE=0
+ELAPSED_SECONDS=0.0012572109990287572

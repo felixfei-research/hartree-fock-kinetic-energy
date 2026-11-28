@@ -1,0 +1,26 @@
+{
+  "HF_constants": {
+    "noninteracting_Hessian_deviation": "97/512",
+    "total_Hessian_deviation": "225/512",
+    "strong_convexity": "799/512",
+    "contraction": "225/1024",
+    "closed_ball_image_radius_fraction": "993/1024"
+  },
+  "detuned_full_spectrum_bound": {
+    "C_bound": "1568/s0",
+    "sufficient_gap": "25*s0/3211264"
+  },
+  "dilation": {
+    "kinetic_coefficient": "1",
+    "interaction_coefficient": "1",
+    "charge_factor": "1/lambda",
+    "physical_kinetic_limit_factor": "s^2"
+  },
+  "hydrogenic_self_interaction": "5*a/8",
+  "complex_GHF_PluckER_bound": "Exact symbolic identity passed; no extra factor 2.",
+  "nonstationary_finite_HF_bound": {
+    "energy_lower_offset": "(sqrt(mu^2+4*eta^2)-mu)/2",
+    "determinant_distance_squared": "4*eta^2/(mu^2+4*eta^2)"
+  },
+  "status": "All exact symbolic checks passed."
+}

@@ -1,0 +1,4 @@
+$ git -C .lake/packages/plausible diff --name-only HEAD
+
+EXIT_CODE=0
+ELAPSED_SECONDS=0.0030274440068751574

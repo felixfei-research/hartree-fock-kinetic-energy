@@ -1,0 +1,4 @@
+$ git -C .lake/packages/Cli diff --name-only HEAD
+
+EXIT_CODE=0
+ELAPSED_SECONDS=0.0016007779922802001

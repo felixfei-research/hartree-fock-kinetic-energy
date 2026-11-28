@@ -1,0 +1,109 @@
+{
+  "basis": "cc-pvqz",
+  "geometry_bohr": [
+    [
+      "He",
+      [
+        -1.8,
+        0,
+        0
+      ]
+    ],
+    [
+      "H",
+      [
+        1.8,
+        -2.7,
+        0
+      ]
+    ],
+    [
+      "H",
+      [
+        1.8,
+        0,
+        0
+      ]
+    ],
+    [
+      "H",
+      [
+        1.8,
+        2.7,
+        0
+      ]
+    ]
+  ],
+  "nao": 120,
+  "E_HF_total": -1.9663544540375097,
+  "E_FCI_total": -2.014908469057743,
+  "T_HF": 2.7299358781844263,
+  "T_FCI": 2.715864758210793,
+  "delta_T": -0.014071119973633195,
+  "FCI_residual_norm": 1.8257493405107451e-10,
+  "density_trace_HF": 2.000000000000008,
+  "density_trace_FCI": 2.000000000000005,
+  "minus_HF_effective_potential_delta_n": -0.0571662160160494,
+  "environment": {
+    "pyscf": "2.15.1",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "quadrature": [
+    {
+      "level": 4,
+      "points": 59608,
+      "N_FCI": 2.0000001871448174,
+      "N_HF": 2.0000001300580537,
+      "TW_FCI": 2.676308090550363,
+      "TW_HF": 2.7299359032148383,
+      "relative_fisher": 0.0035184973943976875,
+      "weizsaecker_linear": -0.05714590824983687,
+      "relative_integral_omitted_abs_density": 5.2426777253973065e-15,
+      "minimum_phi_on_relevant_grid": -4.6163409910649563e-07,
+      "same_density_excess": 0.0395566676604302,
+      "density_relaxation": -0.053627787634063395,
+      "HF_TW_defect": 2.5030411965332178e-08,
+      "relative_fisher_identity_defect": -4.0180903617932986e-07,
+      "finite_basis_HF_Euler_defect": 2.030776621252811e-05,
+      "three_term_sum_with_Euler_defect": -0.014070718164597016
+    },
+    {
+      "level": 5,
+      "points": 88896,
+      "N_FCI": 1.9999999313357686,
+      "N_HF": 1.9999999576462424,
+      "TW_FCI": 2.676308049298525,
+      "TW_HF": 2.729935862625685,
+      "relative_fisher": 0.003729711199437273,
+      "weizsaecker_linear": -0.05714617599178966,
+      "relative_integral_omitted_abs_density": 2.1944390356490182e-17,
+      "minimum_phi_on_relevant_grid": -4.6078448178626673e-07,
+      "same_density_excess": 0.039556708912268146,
+      "density_relaxation": -0.05362782888590134,
+      "HF_TW_defect": -1.5558741406351828e-08,
+      "relative_fisher_identity_defect": -0.00021134853480754947,
+      "finite_basis_HF_Euler_defect": 2.0040024259738998e-05,
+      "three_term_sum_with_Euler_defect": -0.013859771438825646
+    },
+    {
+      "level": 6,
+      "points": 132712,
+      "N_FCI": 2.0000000099693134,
+      "N_HF": 2.0000000055210783,
+      "TW_FCI": 2.676308074874796,
+      "TW_HF": 2.7299358781508882,
+      "relative_fisher": 0.003519146294271409,
+      "weizsaecker_linear": -0.057146035581762344,
+      "relative_integral_omitted_abs_density": 1.6687401225876942e-16,
+      "minimum_phi_on_relevant_grid": -4.600834508748956e-07,
+      "same_density_excess": 0.03955668333599727,
+      "density_relaxation": -0.05362780330963046,
+      "HF_TW_defect": -3.353806121708658e-11,
+      "relative_fisher_identity_defect": -9.139886014649691e-07,
+      "finite_basis_HF_Euler_defect": 2.018043428705235e-05,
+      "three_term_sum_with_Euler_defect": -0.01407020598503173
+    }
+  ],
+  "seconds": 5.659586191177368
+}

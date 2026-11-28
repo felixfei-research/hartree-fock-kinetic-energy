@@ -1,0 +1,44 @@
+{
+  "R_bohr": 1.8,
+  "b_bohr": 2.7,
+  "basis": "cc-pvqz",
+  "nao": 120,
+  "E_RHF": -1.9663544540375089,
+  "RHF_converged": true,
+  "hartree_ground_difference": 0.0,
+  "hartree_gap": 0.18500217729063562,
+  "RHF_global_lower_energy_diagnostic": -1.9663544540375089,
+  "hartree_orbital_residual": 5.890335837962123e-12,
+  "virtual_exchange_norm": 0.3218622033694546,
+  "sectors": {
+    "singlet_Q": [
+      {
+        "eigenvalue": 0.04931226788612877,
+        "residual": 4.972114861579062e-10,
+        "converged": true,
+        "single_weight": 0.8957409112795134
+      },
+      {
+        "eigenvalue": 0.3291948784168949,
+        "residual": 4.139010129441963e-10,
+        "converged": true,
+        "single_weight": 0.9261725368154976
+      }
+    ],
+    "triplet": [
+      {
+        "eigenvalue": -0.00845521988922315,
+        "residual": 4.677942740671599e-10,
+        "converged": true,
+        "single_weight": 0.9796064133873676
+      },
+      {
+        "eigenvalue": 0.32831931785952845,
+        "residual": 3.7765628163525593e-10,
+        "converged": true,
+        "single_weight": 0.9286276847374223
+      }
+    ]
+  },
+  "seconds": 6.510547161102295
+}

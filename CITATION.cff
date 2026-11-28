@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using these materials."
+type: software
+title: "A Coulombic Disproof of the Hartree–Fock Kinetic-Energy Conjecture"
+version: "1.0.0"
+repository-code: "https://github.com/ff-fdt/hartree-fock-kinetic-energy"
+authors:
+  - family-names: "Fei"
+    given-names: "Felix Dongting"
+    orcid: "https://orcid.org/0009-0000-8891-7101"
+preferred-citation:
+  type: unpublished
+  title: "A Coulombic Disproof of the Hartree–Fock Kinetic-Energy Conjecture"
+  year: 2026
+  authors:
+    - family-names: "Fei"
+      given-names: "Felix Dongting"
+      orcid: "https://orcid.org/0009-0000-8891-7101"

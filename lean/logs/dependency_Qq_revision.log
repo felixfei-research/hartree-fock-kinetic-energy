@@ -1,0 +1,5 @@
+$ git -C .lake/packages/Qq rev-parse HEAD
+dea6a3361fa36d5a13f87333dc506ada582e025c
+
+EXIT_CODE=0
+ELAPSED_SECONDS=0.0012919739965582266

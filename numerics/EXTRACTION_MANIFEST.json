@@ -1,0 +1,390 @@
+{
+  "date": "2026-11-27",
+  "source_package_name": "HF_Kinetic_Energy_Research_Final",
+  "scope": "Selected ordinary-charge central geometry, published basis table and density analysis, finite-space diagnostics and targeted geometry checks.",
+  "excluded_from_public_subset": [
+    "stretched-H2 results",
+    "artificial-confinement models",
+    "large-charge numerical candidates",
+    "new time-reversal Plucker route",
+    "broad scans",
+    "MP2 and multireference method benchmarks",
+    "internal reviews and publication records"
+  ],
+  "scientific_algorithms_changed": false,
+  "entries": [
+    {
+      "source": "code/requirements.txt",
+      "destination": "requirements.txt",
+      "source_sha256": "13ba4f4ece8d7ea4cbcd12db1c788e4e9fea6cbd624fe97f827d01f376580abd",
+      "destination_sha256": "13ba4f4ece8d7ea4cbcd12db1c788e4e9fea6cbd624fe97f827d01f376580abd",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "code/response_decomposition.py",
+      "destination": "code/response_decomposition.py",
+      "source_sha256": "c59842283db72727d4155d7cb0e2925bc2ca9e10168ddf9f8b71c28d1f101d87",
+      "destination_sha256": "c59842283db72727d4155d7cb0e2925bc2ca9e10168ddf9f8b71c28d1f101d87",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "code/verify_symbolic.py",
+      "destination": "code/verify_symbolic.py",
+      "source_sha256": "821a152029c1ae4286772bdab5e3cf2f7339f73797d3b7370c0212f85cce6127",
+      "destination_sha256": "821a152029c1ae4286772bdab5e3cf2f7339f73797d3b7370c0212f85cce6127",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "code/make_figures.py",
+      "destination": "code/make_figures.py",
+      "source_sha256": "8034667b902c26552f4be0977b13e12fb720caca8bad738461e0edcb7788b9c1",
+      "destination_sha256": "6fe03f354cc7bfff9f02e9bcdbed18ba33463dfca8be4f7369d1962477d62a8c",
+      "operation": "portable adaptation",
+      "changes": [
+        "OUT=ROOT/'figures'; OUT.mkdir(exist_ok=True) -> OUT=ROOT/'reruns'/'figures'; OUT.mkdir(parents=True,exist_ok=True)"
+      ],
+      "note": "Output routing only; plotting and scientific data unchanged."
+    },
+    {
+      "source": "code/numerics/certificate_diagnostic.py",
+      "destination": "code/numerics/certificate_diagnostic.py",
+      "source_sha256": "1309d66fc9a05f14ad1c78916d999b4e9d50c83e1b5eca5c7cfb983081db301f",
+      "destination_sha256": "1309d66fc9a05f14ad1c78916d999b4e9d50c83e1b5eca5c7cfb983081db301f",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "code/numerics/ghf_qz_targeted.py",
+      "destination": "code/numerics/ghf_qz_targeted.py",
+      "source_sha256": "2fc5435054b8bd3b828004eb46f18c764423347e69c302d17555de3e6b0ff2ae",
+      "destination_sha256": "2fc5435054b8bd3b828004eb46f18c764423347e69c302d17555de3e6b0ff2ae",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "code/numerics/independent_response.py",
+      "destination": "code/numerics/independent_response.py",
+      "source_sha256": "230b3ef031cd03f340fe84202f18ba1c6eb1ed4b279e0fa66df9d44be85b142b",
+      "destination_sha256": "d22a4df90f5c7b1072a83c447182dfb3a4bed188e929aeb44c02b5ef4e520fd3",
+      "operation": "portable adaptation",
+      "changes": [
+        "package/'prior_research/physical/hf_physics/molecules' -> package/'data/molecules'",
+        "archive=[json.loads(x) for x in (refdir/'lowZ_methods.jsonl').read_text().splitlines()]\nold=next(x for x in archive if x['R_bohr']==R and x['b_bohr']==b) -> old=json.loads((refdir/'tz_reference.json').read_text())\nassert old['R_bohr']==R and old['b_bohr']==b"
+      ],
+      "note": "Read the selected HF/FCI reference fields only. No eigensolver, matrix, response step, or tolerance changed."
+    },
+    {
+      "source": "prior_research/physical/hf_physics/molecules/packed_twoelectron.py",
+      "destination": "code/molecules/packed_twoelectron.py",
+      "source_sha256": "0876407697dc714eeb0a0ee097f4e0fb0d4f98d1bd9c6353724a35b86e1bceb3",
+      "destination_sha256": "b9f7f7ef4778a9a4f0c3522427e06f62eb79b44b0c1314d58f7cf06c6df90d50",
+      "operation": "portable adaptation",
+      "changes": [
+        "default=1.6 -> default=1.8",
+        "default=2.5 -> default=2.7"
+      ],
+      "note": "CLI defaults now select the published central geometry; algorithm unchanged."
+    },
+    {
+      "source": "prior_research/physical/hf_physics/molecules/lowZ_spectral.py",
+      "destination": "code/molecules/lowZ_spectral.py",
+      "source_sha256": "fb7dc4172c21969bceea15e761552e19bdf8ec8eba99307e1959d6f262e2c18c",
+      "destination_sha256": "76529087c8bec1f6689c23a20f37b6b30ae9564a6608228e2bc3400620ad3773",
+      "operation": "portable adaptation",
+      "changes": [
+        "default=1.6 -> default=1.8",
+        "default=2.5 -> default=2.7",
+        "Path(__file__).with_name('lowZ_spectral_qz.json') -> Path(__file__).resolve().parents[2]/'reruns/numerics/main_spectrum_qz.json'"
+      ],
+      "note": null
+    },
+    {
+      "source": "prior_research/physical/hf_physics/molecules/main_interior_forces.py",
+      "destination": "code/molecules/main_interior_forces.py",
+      "source_sha256": "4d83acd701811d4522850effca5b4372568163f46d684d991baefa6cdd4393c5",
+      "destination_sha256": "dcfea73fcd963af1f1933062821d161354592641e815991e20d599d8e4db569d",
+      "operation": "portable adaptation",
+      "changes": [
+        "Path(__file__).with_name('lowZ_main_interior_forces_qz.json') -> Path(__file__).resolve().parents[2]/'reruns/molecules/lowZ_main_interior_forces_qz.json'",
+        "Path(__file__).with_name('lowZ_robustness_qz.jsonl') -> Path(__file__).resolve().parents[2]/'data/molecules/lowZ_robustness_qz.jsonl'"
+      ],
+      "note": null
+    },
+    {
+      "source": "prior_research/physical/hf_physics/molecules/replay_geometry_cases.py",
+      "destination": "code/molecules/replay_geometry_cases.py",
+      "source_sha256": "0f42b72c931f8baa3245d71c12e019a89b780d6628d0aac2b48f35663376297e",
+      "destination_sha256": "0f42b72c931f8baa3245d71c12e019a89b780d6628d0aac2b48f35663376297e",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "prior_research/physical/hf_physics/molecules/ghf_check.py",
+      "destination": "code/molecules/ghf_check.py",
+      "source_sha256": "8c8a81633d412d92539b2fe2907bddc306bd6ec3d66f2912b7a9f839210ecf3f",
+      "destination_sha256": "0870c9dc4120cab4dfe50a9ba7b22c4897ffa2d7dfd7d5e89a1a40cccd038447",
+      "operation": "portable adaptation",
+      "changes": [
+        "choices=['H2','HeH3+3','lowZ'],default='H2' -> choices=['HeH3+3','lowZ'],default='HeH3+3'",
+        "default=3.5 -> default=1.8",
+        "default=2.5 -> default=2.7",
+        "Path(__file__).with_name('h2_ghf_multistart.json') -> Path(__file__).resolve().parents[2]/'reruns/molecules/lowZ_interior_ghf_multistart.json'",
+        "if a.system=='H2': atom=[('H',(0,0,-a.R/2)),('H',(0,0,a.R/2))];charge=0\nelse: atom= -> atom="
+      ],
+      "note": "Removed only the excluded H2 geometry branch; HeH3 GHF starts, seed, solver, tolerances and convergence flags unchanged."
+    },
+    {
+      "source": "data/main_basis_table.csv",
+      "destination": "data/main_basis_table.csv",
+      "source_sha256": "a771204fe09e1942731615440f04ac474993c5489f801abcc6ac48354cdadbd6",
+      "destination_sha256": "a771204fe09e1942731615440f04ac474993c5489f801abcc6ac48354cdadbd6",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/symbolic_checks.json",
+      "destination": "data/symbolic_checks.json",
+      "source_sha256": "8dd3a1a7bcda94b9bd29af90e969738795e6cfd7a0450d352c686f665887dec4",
+      "destination_sha256": "8dd3a1a7bcda94b9bd29af90e969738795e6cfd7a0450d352c686f665887dec4",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/density/DIAGNOSTIC_STATUS.md",
+      "destination": "data/density/DIAGNOSTIC_STATUS.md",
+      "source_sha256": "89efddd1ad8bfe88b304f26710c4d917dc288bad09ee9f97674b64e1792344b9",
+      "destination_sha256": "89efddd1ad8bfe88b304f26710c4d917dc288bad09ee9f97674b64e1792344b9",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/density/density_matrices.npz",
+      "destination": "data/density/density_matrices.npz",
+      "source_sha256": "902f29199f9341ccdcdf50a7d497f3963964b06c151c0941c555046754edb482",
+      "destination_sha256": "902f29199f9341ccdcdf50a7d497f3963964b06c151c0941c555046754edb482",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/density/density_response.json",
+      "destination": "data/density/density_response.json",
+      "source_sha256": "1490d41f20f31bdbfa9364e0041bbe909033aa1dda7605b51c69fc02aa56f7ee",
+      "destination_sha256": "1490d41f20f31bdbfa9364e0041bbe909033aa1dda7605b51c69fc02aa56f7ee",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/density/density_slice.npz",
+      "destination": "data/density/density_slice.npz",
+      "source_sha256": "add292854464b3635a8987778819c18d01e6f81f06084dfeab63786be6b288a5",
+      "destination_sha256": "add292854464b3635a8987778819c18d01e6f81f06084dfeab63786be6b288a5",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/density/run.log",
+      "destination": "data/density/run.log",
+      "source_sha256": "1c99175a7295a3ffa9577cbb4908fb1eae26ffb10824f26d8520eb9d832d11e4",
+      "destination_sha256": "1c99175a7295a3ffa9577cbb4908fb1eae26ffb10824f26d8520eb9d832d11e4",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/numerics/certificate_tz.json",
+      "destination": "data/numerics/certificate_tz.json",
+      "source_sha256": "224aa22d99e57350ff9a894b856b213a82c916ac96b6c3f672fca88100cade35",
+      "destination_sha256": "224aa22d99e57350ff9a894b856b213a82c916ac96b6c3f672fca88100cade35",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/numerics/certificate_qz.json",
+      "destination": "data/numerics/certificate_qz.json",
+      "source_sha256": "59d0d4df25c0f1c1b3e5bc3a4782d6e4f561335cb0e9a04f954009dd45e47c76",
+      "destination_sha256": "59d0d4df25c0f1c1b3e5bc3a4782d6e4f561335cb0e9a04f954009dd45e47c76",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/numerics/ghf_qz_targeted.json",
+      "destination": "data/numerics/ghf_qz_targeted.json",
+      "source_sha256": "f60291690ad945fd15fccace30affde7be22d5f5bdd372f7ac720a97c42470ab",
+      "destination_sha256": "f60291690ad945fd15fccace30affde7be22d5f5bdd372f7ac720a97c42470ab",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/numerics/independent_response.json",
+      "destination": "data/numerics/independent_response.json",
+      "source_sha256": "ef9dc11f34c57863eec86099df77fcdefa32d104d5e863ee56f3155f0d45dbdc",
+      "destination_sha256": "ef9dc11f34c57863eec86099df77fcdefa32d104d5e863ee56f3155f0d45dbdc",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/numerics/lowZ_interior_augQZ.json",
+      "destination": "data/numerics/lowZ_interior_augQZ.json",
+      "source_sha256": "9bb2b4a485b7d61e338ee218561e9bffece6e5e8c8c7794bd73c2bb18abd76ab",
+      "destination_sha256": "9bb2b4a485b7d61e338ee218561e9bffece6e5e8c8c7794bd73c2bb18abd76ab",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/numerics/main_spectrum_qz.json",
+      "destination": "data/numerics/main_spectrum_qz.json",
+      "source_sha256": "f26b42208bfd70f09bab911fe2f84cb777bcf123607cfc896d40de0e0bc3435c",
+      "destination_sha256": "f26b42208bfd70f09bab911fe2f84cb777bcf123607cfc896d40de0e0bc3435c",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/numerics/logs/augqz.log",
+      "destination": "data/numerics/logs/augqz.log",
+      "source_sha256": "26d39c99b93a7693d745d539c4877c82c93d5b484559f61a9a148c39a8f7a63c",
+      "destination_sha256": "26d39c99b93a7693d745d539c4877c82c93d5b484559f61a9a148c39a8f7a63c",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/numerics/logs/certificate_qz.log",
+      "destination": "data/numerics/logs/certificate_qz.log",
+      "source_sha256": "c31969babd173eae9d7ee99d5cc258d28354816281924c8c42b5bb1406f94801",
+      "destination_sha256": "c31969babd173eae9d7ee99d5cc258d28354816281924c8c42b5bb1406f94801",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/numerics/logs/certificate_tz.log",
+      "destination": "data/numerics/logs/certificate_tz.log",
+      "source_sha256": "3d7292c7ea1e1a1514e503a5c7228fd0fd489b542e7cacb12724a8b57623cdff",
+      "destination_sha256": "3d7292c7ea1e1a1514e503a5c7228fd0fd489b542e7cacb12724a8b57623cdff",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/numerics/logs/ghf_qz_targeted.log",
+      "destination": "data/numerics/logs/ghf_qz_targeted.log",
+      "source_sha256": "420dd89ced2acc0a32531c2f5045bce8ef762451692cf08992542a2190f58834",
+      "destination_sha256": "420dd89ced2acc0a32531c2f5045bce8ef762451692cf08992542a2190f58834",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/numerics/logs/independent_response.log",
+      "destination": "data/numerics/logs/independent_response.log",
+      "source_sha256": "0aa9359646775180ad17d1b182ef8350ff11973c1f59a10645838732a0b9fe41",
+      "destination_sha256": "0aa9359646775180ad17d1b182ef8350ff11973c1f59a10645838732a0b9fe41",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "data/numerics/logs/main_spectrum_qz.log",
+      "destination": "data/numerics/logs/main_spectrum_qz.log",
+      "source_sha256": "b5a0a9ecde4e36c9ae2cf8beab0ddacc662bb8cba6f1af3975938704e8a99489",
+      "destination_sha256": "b5a0a9ecde4e36c9ae2cf8beab0ddacc662bb8cba6f1af3975938704e8a99489",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "prior_research/physical/hf_physics/molecules/lowZ_interior_He5Z_HQZ.json",
+      "destination": "data/molecules/lowZ_interior_He5Z_HQZ.json",
+      "source_sha256": "5e24cf2eec49256e8284e57a218f32cd8878022687505c5ba10170a045a0194d",
+      "destination_sha256": "5e24cf2eec49256e8284e57a218f32cd8878022687505c5ba10170a045a0194d",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "prior_research/physical/hf_physics/molecules/lowZ_interior_full5Z.json",
+      "destination": "data/molecules/lowZ_interior_full5Z.json",
+      "source_sha256": "439f3cd79f790420786e6427ba94f2edf7f15bd3d58767ffd9e493102423080d",
+      "destination_sha256": "439f3cd79f790420786e6427ba94f2edf7f15bd3d58767ffd9e493102423080d",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "prior_research/physical/hf_physics/molecules/lowZ_interior_ghf_multistart.json",
+      "destination": "data/molecules/lowZ_interior_ghf_multistart.json",
+      "source_sha256": "b32a0d4fb6fa3b6bc8750fd7fda11819a1a7b6593fcb1f8e767fe1b6af0c7357",
+      "destination_sha256": "b32a0d4fb6fa3b6bc8750fd7fda11819a1a7b6593fcb1f8e767fe1b6af0c7357",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "prior_research/physical/hf_physics/molecules/lowZ_main_interior_forces_qz.json",
+      "destination": "data/molecules/lowZ_main_interior_forces_qz.json",
+      "source_sha256": "4dee76946352103fe396c5f3564ce1defcb3af5b788bf71a1c2a8927f271ca34",
+      "destination_sha256": "4dee76946352103fe396c5f3564ce1defcb3af5b788bf71a1c2a8927f271ca34",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "prior_research/physical/hf_physics/molecules/lowZ_robustness_qz.jsonl",
+      "destination": "data/molecules/lowZ_robustness_qz.jsonl",
+      "source_sha256": "f0d66d8b3b3c565dc2b64cc8236bbe8580c767ff384640e54043653e25c647f8",
+      "destination_sha256": "f0d66d8b3b3c565dc2b64cc8236bbe8580c767ff384640e54043653e25c647f8",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "prior_research/physical/hf_physics/molecules/lowZ_3D_distortions.jsonl",
+      "destination": "data/molecules/lowZ_3D_distortions.jsonl",
+      "source_sha256": "b634531418ccd70c3c69e715a2429f9852c5ca38a6419bd91d764e7a306d6adb",
+      "destination_sha256": "b634531418ccd70c3c69e715a2429f9852c5ca38a6419bd91d764e7a306d6adb",
+      "operation": "byte-identical copy",
+      "changes": [],
+      "note": null
+    },
+    {
+      "source": "prior_research/physical/hf_physics/molecules/lowZ_methods.jsonl",
+      "destination": "data/molecules/tz_reference.json",
+      "source_sha256": "dd8e779534c860d5d6165e18903c9e84090bc8411fd12ba0dd6036e7c8fc346d",
+      "destination_sha256": "8e4b4af621cd7b7901db26625aa6b10d015ca520614fad602a8e10c56794e424",
+      "operation": "field-preserving extraction",
+      "source_record_index_zero_based": 5,
+      "retained_fields": [
+        "R_bohr",
+        "b_bohr",
+        "basis",
+        "reference_E",
+        "reference_T",
+        "reference_deltaT",
+        "E_HF",
+        "T_HF",
+        "HF_spin_hessian"
+      ]
+    }
+  ]
+}

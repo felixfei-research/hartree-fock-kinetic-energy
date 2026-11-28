@@ -1,0 +1,4 @@
+$ git -C .lake/packages/aesop diff --name-only HEAD
+
+EXIT_CODE=0
+ELAPSED_SECONDS=0.0018491919909138232

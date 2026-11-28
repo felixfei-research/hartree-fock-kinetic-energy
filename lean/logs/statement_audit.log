@@ -1,0 +1,517 @@
+$ lake env lean StatementAudit.lean
+MAIN_ENTRY_HAS_NO_OUTER_PREMISES
+theorem Research.HFFullCounterexample.exists_full_coulomb_counterexample : ∃ a b,
+  0 < a ∧
+    0 < b ∧
+      ∃ c,
+        0 < c ∧
+          ∃ M0,
+            0 < M0 ∧
+              ∀ (M : ℕ),
+                M0 ≤ M →
+                  Nonempty
+                    (Research.HFFullCounterexample.CertifiedSystem
+                      (fun j => ↑(Research.HFScaledPaperGeometry.integerCharges M j))
+                      (fun j => (1 / ↑M) • Research.HFClusterLowMode.paperGeometry (↑a) (↑b) j) c) :=
+⋯
+'Research.HFFullCounterexample.exists_full_coulomb_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+structure Research.HFFullCounterexample.CertifiedSystem.{u_1} {N : Type u_1} [Fintype N] (Z : N → ℝ)
+  (A : N → Research.HFFullCounterexample.Position) (c : ℝ) : Type
+number of parameters: 5
+fields:
+  Research.HFFullCounterexample.CertifiedSystem.charges_nonnegative : ∀ (j : N), 0 ≤ Z j
+  Research.HFFullCounterexample.CertifiedSystem.energy : ℝ
+  Research.HFFullCounterexample.CertifiedSystem.gap : ℝ
+  Research.HFFullCounterexample.CertifiedSystem.protectedMinimum : Research.HFExactProtection.ProtectedMinimum 1 1
+      self.energy self.gap Z A
+  Research.HFFullCounterexample.CertifiedSystem.isolatedGround : Research.HFExactIsolation.IsolatedSimpleGround
+      (Research.HFExactOperator.coulombOperator 1 ⋯ 1 ⋯ Z ⋯ A) self.energy self.gap
+      (Research.HFExactOperator.inclusion (Research.HFExactPhysicalSpace.stateDomain self.protectedMinimum.state))
+  Research.HFFullCounterexample.CertifiedSystem.hfState : Research.HFDilationVariational.HFState
+  Research.HFFullCounterexample.CertifiedSystem.hfMinimum : Research.HFDilationVariational.IsGlobalMinimum
+      (Research.HFDilationVariational.hfEnergy Z A 1 1) self.hfState
+  Research.HFFullCounterexample.CertifiedSystem.orbital : Research.HFFormExtension.Domain
+  Research.HFFullCounterexample.CertifiedSystem.orbitalNormalized : Research.HFFormExtension.massSquared self.orbital =
+      1
+  Research.HFFullCounterexample.CertifiedSystem.hfClosedShell : ∀ (F : Research.HFFullCounterexample.SpinFrame),
+      Research.HFNonlinear.CoulombModel.occupiedGram F = 1 →
+        Research.HFVirtualSpace.GroundReference.frameEnergy 1 F =
+            Research.HFDilationVariational.hfEnergy Z A 1 1 self.hfState →
+          ∃ S,
+            S.conjTranspose * S = 1 ∧
+              F = Research.HFNonlinear.CoulombModel.mixedFrame (Research.HFClosedShell.closedFrame self.orbital) S
+  Research.HFFullCounterexample.CertifiedSystem.exactSpatial : ∀
+      (T : Research.HFFullCounterexample.Position ≃ᵃⁱ[ℝ] Research.HFFullCounterexample.Position),
+      Research.HFSpatialCoulomb.PreservesPotentialAE T Z A →
+        (Research.HFSpatialCoulomb.spinAction T)
+            ↑(Research.HFExactPhysicalSpace.stateDomain self.protectedMinimum.state) =
+          ↑(Research.HFExactPhysicalSpace.stateDomain self.protectedMinimum.state)
+  Research.HFFullCounterexample.CertifiedSystem.hfSpatial : ∀ (F : Research.HFFullCounterexample.SpinFrame),
+      Research.HFNonlinear.CoulombModel.occupiedGram F = 1 →
+        Research.HFVirtualSpace.GroundReference.frameEnergy 1 F =
+            Research.HFDilationVariational.hfEnergy Z A 1 1 self.hfState →
+          ∀ (T : Research.HFFullCounterexample.Position ≃ᵃⁱ[ℝ] Research.HFFullCounterexample.Position),
+            Research.HFSpatialCoulomb.PreservesPotentialAE T Z A → Research.HFSpatialCoulomb.frameAction T F = F
+  Research.HFFullCounterexample.CertifiedSystem.kineticBound : Research.HFDilation.kinetic
+          (↑self.protectedMinimum.state).2 -
+        Research.HFDilation.kinetic (↑self.hfState).2 ≤
+      -c
+constructor:
+  Research.HFFullCounterexample.CertifiedSystem.mk.{u_1} {N : Type u_1} [Fintype N] {Z : N → ℝ}
+    {A : N → Research.HFFullCounterexample.Position} {c : ℝ} (charges_nonnegative : ∀ (j : N), 0 ≤ Z j) (energy gap : ℝ)
+    (protectedMinimum : Research.HFExactProtection.ProtectedMinimum 1 1 energy gap Z A)
+    (isolatedGround :
+      Research.HFExactIsolation.IsolatedSimpleGround
+        (Research.HFExactOperator.coulombOperator 1 ⋯ 1 ⋯ Z charges_nonnegative A) energy gap
+        (Research.HFExactOperator.inclusion (Research.HFExactPhysicalSpace.stateDomain protectedMinimum.state)))
+    (hfState : Research.HFDilationVariational.HFState)
+    (hfMinimum :
+      Research.HFDilationVariational.IsGlobalMinimum (Research.HFDilationVariational.hfEnergy Z A 1 1) hfState)
+    (orbital : Research.HFFormExtension.Domain) (orbitalNormalized : Research.HFFormExtension.massSquared orbital = 1)
+    (hfClosedShell :
+      ∀ (F : Research.HFFullCounterexample.SpinFrame),
+        Research.HFNonlinear.CoulombModel.occupiedGram F = 1 →
+          Research.HFVirtualSpace.GroundReference.frameEnergy 1 F =
+              Research.HFDilationVariational.hfEnergy Z A 1 1 hfState →
+            ∃ S,
+              S.conjTranspose * S = 1 ∧
+                F = Research.HFNonlinear.CoulombModel.mixedFrame (Research.HFClosedShell.closedFrame orbital) S)
+    (exactSpatial :
+      ∀ (T : Research.HFFullCounterexample.Position ≃ᵃⁱ[ℝ] Research.HFFullCounterexample.Position),
+        Research.HFSpatialCoulomb.PreservesPotentialAE T Z A →
+          (Research.HFSpatialCoulomb.spinAction T) ↑(Research.HFExactPhysicalSpace.stateDomain protectedMinimum.state) =
+            ↑(Research.HFExactPhysicalSpace.stateDomain protectedMinimum.state))
+    (hfSpatial :
+      ∀ (F : Research.HFFullCounterexample.SpinFrame),
+        Research.HFNonlinear.CoulombModel.occupiedGram F = 1 →
+          Research.HFVirtualSpace.GroundReference.frameEnergy 1 F =
+              Research.HFDilationVariational.hfEnergy Z A 1 1 hfState →
+            ∀ (T : Research.HFFullCounterexample.Position ≃ᵃⁱ[ℝ] Research.HFFullCounterexample.Position),
+              Research.HFSpatialCoulomb.PreservesPotentialAE T Z A → Research.HFSpatialCoulomb.frameAction T F = F)
+    (kineticBound :
+      Research.HFDilation.kinetic (↑protectedMinimum.state).2 - Research.HFDilation.kinetic (↑hfState).2 ≤ -c) :
+    Research.HFFullCounterexample.CertifiedSystem Z A c
+structure Research.HFExactProtection.ProtectedMinimum.{u_1} {N : Type u_1} [Fintype N] (s lam E gap : ℝ) (Z : N → ℝ)
+  (A : N → Research.HFTensorSpectral.Position) : Type
+number of parameters: 8
+fields:
+  Research.HFExactProtection.ProtectedMinimum.state : Research.HFDilationVariational.CorrelatedState
+  Research.HFExactProtection.ProtectedMinimum.value : Research.HFDilationVariational.correlatedEnergy Z A s lam
+        self.state =
+      E
+  Research.HFExactProtection.ProtectedMinimum.lower : ∀ (q : Research.HFDilationVariational.CorrelatedState),
+      E ≤ Research.HFDilationVariational.correlatedEnergy Z A s lam q
+  Research.HFExactProtection.ProtectedMinimum.equation : ∀ (U : ↥Research.HFExactPhysicalSpace.fermionicSpace),
+      ((Research.HFExactProtection.physicalForm s lam Z A) ↑(Research.HFExactPhysicalSpace.stateDomain self.state)) ↑U =
+        E *
+          (inner ℂ (Research.HFExactPhysicalSpace.spinPhysical ↑(Research.HFExactPhysicalSpace.stateDomain self.state))
+              (Research.HFExactPhysicalSpace.spinPhysical ↑U)).re
+  Research.HFExactProtection.ProtectedMinimum.separated : ∀ (U : ↥Research.HFExactPhysicalSpace.fermionicSpace),
+      inner ℂ (Research.HFExactPhysicalSpace.spinPhysical ↑(Research.HFExactPhysicalSpace.stateDomain self.state))
+            (Research.HFExactPhysicalSpace.spinPhysical ↑U) =
+          0 →
+        gap * ‖Research.HFExactPhysicalSpace.spinPhysical ↑U‖ ^ 2 ≤
+          Research.HFExactProtection.physicalEnergy s lam Z A ↑U -
+            E * ‖Research.HFExactPhysicalSpace.spinPhysical ↑U‖ ^ 2
+  Research.HFExactProtection.ProtectedMinimum.singlet : Research.HFExactSpinSymmetry.Singlet
+      ↑(Research.HFExactPhysicalSpace.stateDomain self.state)
+  Research.HFExactProtection.ProtectedMinimum.unique : ∀ (q : Research.HFDilationVariational.CorrelatedState),
+      Research.HFDilationVariational.correlatedEnergy Z A s lam q = E →
+        ∃ c,
+          ‖c‖ = 1 ∧
+            ↑(Research.HFExactPhysicalSpace.stateDomain q) = c • ↑(Research.HFExactPhysicalSpace.stateDomain self.state)
+constructor:
+  Research.HFExactProtection.ProtectedMinimum.mk.{u_1} {N : Type u_1} [Fintype N] {s lam E gap : ℝ} {Z : N → ℝ}
+    {A : N → Research.HFTensorSpectral.Position} (state : Research.HFDilationVariational.CorrelatedState)
+    (value : Research.HFDilationVariational.correlatedEnergy Z A s lam state = E)
+    (lower :
+      ∀ (q : Research.HFDilationVariational.CorrelatedState),
+        E ≤ Research.HFDilationVariational.correlatedEnergy Z A s lam q)
+    (equation :
+      ∀ (U : ↥Research.HFExactPhysicalSpace.fermionicSpace),
+        ((Research.HFExactProtection.physicalForm s lam Z A) ↑(Research.HFExactPhysicalSpace.stateDomain state)) ↑U =
+          E *
+            (inner ℂ (Research.HFExactPhysicalSpace.spinPhysical ↑(Research.HFExactPhysicalSpace.stateDomain state))
+                (Research.HFExactPhysicalSpace.spinPhysical ↑U)).re)
+    (separated :
+      ∀ (U : ↥Research.HFExactPhysicalSpace.fermionicSpace),
+        inner ℂ (Research.HFExactPhysicalSpace.spinPhysical ↑(Research.HFExactPhysicalSpace.stateDomain state))
+              (Research.HFExactPhysicalSpace.spinPhysical ↑U) =
+            0 →
+          gap * ‖Research.HFExactPhysicalSpace.spinPhysical ↑U‖ ^ 2 ≤
+            Research.HFExactProtection.physicalEnergy s lam Z A ↑U -
+              E * ‖Research.HFExactPhysicalSpace.spinPhysical ↑U‖ ^ 2)
+    (singlet : Research.HFExactSpinSymmetry.Singlet ↑(Research.HFExactPhysicalSpace.stateDomain state))
+    (unique :
+      ∀ (q : Research.HFDilationVariational.CorrelatedState),
+        Research.HFDilationVariational.correlatedEnergy Z A s lam q = E →
+          ∃ c,
+            ‖c‖ = 1 ∧
+              ↑(Research.HFExactPhysicalSpace.stateDomain q) = c • ↑(Research.HFExactPhysicalSpace.stateDomain state)) :
+    Research.HFExactProtection.ProtectedMinimum s lam E gap Z A
+structure Research.HFExactIsolation.IsolatedSimpleGround
+  (T : ↥Research.HFExactOperator.Physical →ₗ.[ℂ] ↥Research.HFExactOperator.Physical) (E gap : ℝ)
+  (ψ : ↥Research.HFExactOperator.Physical) : Prop
+number of parameters: 4
+fields:
+  Research.HFExactIsolation.IsolatedSimpleGround.positiveGap : 0 < gap
+  Research.HFExactIsolation.IsolatedSimpleGround.selfAdjoint : IsSelfAdjoint T
+  Research.HFExactIsolation.IsolatedSimpleGround.normalized : ‖ψ‖ ^ 2 = 1
+  Research.HFExactIsolation.IsolatedSimpleGround.eigen : ∃ (hx : ψ ∈ T.domain), ↑T ⟨ψ, hx⟩ = ↑E • ψ
+  Research.HFExactIsolation.IsolatedSimpleGround.simple : ∀ (x : ↥T.domain), ↑T x = ↑E • ↑x → ∃ c, ↑x = c • ψ
+  Research.HFExactIsolation.IsolatedSimpleGround.below : ∀ a < E, Research.HFExactIsolation.HasRealResolvent T a
+  Research.HFExactIsolation.IsolatedSimpleGround.above : ∀ (a : ℝ),
+      E < a → a < E + gap → Research.HFExactIsolation.HasRealResolvent T a
+constructor:
+  Research.HFExactIsolation.IsolatedSimpleGround.mk
+    {T : ↥Research.HFExactOperator.Physical →ₗ.[ℂ] ↥Research.HFExactOperator.Physical} {E gap : ℝ}
+    {ψ : ↥Research.HFExactOperator.Physical} (positiveGap : 0 < gap) (selfAdjoint : IsSelfAdjoint T)
+    (normalized : ‖ψ‖ ^ 2 = 1) (eigen : ∃ (hx : ψ ∈ T.domain), ↑T ⟨ψ, hx⟩ = ↑E • ψ)
+    (simple : ∀ (x : ↥T.domain), ↑T x = ↑E • ↑x → ∃ c, ↑x = c • ψ)
+    (below : ∀ a < E, Research.HFExactIsolation.HasRealResolvent T a)
+    (above : ∀ (a : ℝ), E < a → a < E + gap → Research.HFExactIsolation.HasRealResolvent T a) :
+    Research.HFExactIsolation.IsolatedSimpleGround T E gap ψ
+def Research.HFExactIsolation.HasRealResolvent : (↥Research.HFExactOperator.Physical →ₗ.[ℂ]
+    ↥Research.HFExactOperator.Physical) →
+  ℝ → Prop :=
+fun T a =>
+  ∃ R,
+    (∀ (f : ↥Research.HFExactOperator.Physical), ∃ (hx : R f ∈ T.domain), ↑T ⟨R f, hx⟩ - ↑a • R f = f) ∧
+      ∀ (x : ↥T.domain), R (↑T x - ↑a • ↑x) = ↑x
+def Research.HFDilation.WeakH1.{u_1} : {F : Type u_1} →
+  [inst : NormedAddCommGroup F] →
+    [NormedSpace ℝ F] →
+      [CompleteSpace F] →
+        (Research.HFDilation.Configuration → F) →
+          (Research.HFDilation.Coord → Research.HFDilation.Configuration → F) → Prop :=
+fun {F} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] u Du =>
+  MeasureTheory.MemLp u 2 MeasureTheory.volume ∧
+    (∀ (i : Research.HFDilation.Coord), MeasureTheory.MemLp (Du i) 2 MeasureTheory.volume) ∧
+      ∀ (φ : Research.HFDilation.Configuration → ℝ),
+        ContDiff ℝ (↑⊤) φ →
+          HasCompactSupport φ →
+            ∀ (i : Research.HFDilation.Coord),
+              ∫ (x : Research.HFDilation.Configuration), Research.HFDilation.testPartial φ i x • u x =
+                -∫ (x : Research.HFDilation.Configuration), φ x • Du i x
+def Research.HFSobolev.HasWeakGradient.{u_1} : (ι : Type u_1) →
+  [Fintype ι] → (Research.HFSobolev.Space ι → ℂ) → (ι → Research.HFSobolev.Space ι → ℂ) → Prop :=
+fun ι [Fintype ι] u Du =>
+  ∀ (φ : Research.HFSobolev.Space ι → ℝ),
+    ContDiff ℝ (↑⊤) φ →
+      HasCompactSupport φ →
+        ∀ (i : ι),
+          ∫ (x : Research.HFSobolev.Space ι), Research.HFSobolev.testDerivative ι φ i x • u x =
+            -∫ (x : Research.HFSobolev.Space ι), φ x • Du i x
+def Research.HFPhysicalClass.IsSlater : (Research.HFDilation.Configuration → Research.HFPhysicalClass.PairSpin) →
+  Prop :=
+fun u =>
+  ∃ φ χ,
+    MeasureTheory.MemLp φ 2 MeasureTheory.volume ∧
+      MeasureTheory.MemLp χ 2 MeasureTheory.volume ∧
+        Research.HFPhysicalClass.orbitalOverlap φ φ = 1 ∧
+          Research.HFPhysicalClass.orbitalOverlap χ χ = 1 ∧
+            Research.HFPhysicalClass.orbitalOverlap φ χ = 0 ∧
+              u =ᵐ[MeasureTheory.volume] Research.HFPhysicalClass.slater φ χ
+def Research.HFDilationVariational.CorrelatedAdmissible : Research.HFDilationVariational.StateData → Prop :=
+fun p =>
+  Research.HFDilation.WeakH1 p.1 p.2 ∧ Research.HFDilation.mass p.1 = 1 ∧ Research.HFPhysicalClass.Antisymmetric p.1
+def Research.HFDilationVariational.HFAdmissible : Research.HFDilationVariational.StateData → Prop :=
+fun p => Research.HFDilationVariational.CorrelatedAdmissible p ∧ Research.HFPhysicalClass.IsSlater p.1
+def Research.HFDilation.kinetic.{u_1} : {F : Type u_1} →
+  [NormedAddCommGroup F] → (Research.HFDilation.Coord → Research.HFDilation.Configuration → F) → ℝ :=
+fun {F} [NormedAddCommGroup F] Du => 1 / 2 * ∑ i, ∫ (x : Research.HFDilation.Configuration), ‖Du i x‖ ^ 2
+def Research.HFDilation.coulombEnergy.{u_1, u_2} : {F : Type u_1} →
+  [NormedAddCommGroup F] →
+    {N : Type u_2} →
+      [Fintype N] →
+        (N → ℝ) →
+          (N → Research.HFDilation.Position) →
+            ℝ →
+              ℝ →
+                (Research.HFDilation.Configuration → F) →
+                  (Research.HFDilation.Coord → Research.HFDilation.Configuration → F) → ℝ :=
+fun {F} [NormedAddCommGroup F] {N} [Fintype N] Z A s lam u Du =>
+  s * Research.HFDilation.kinetic Du -
+      ∑ j, Z j * ∑ i, Research.HFDilation.weightedMass (Research.HFDilation.nuclearKernel (A j) i) u +
+    lam * Research.HFDilation.weightedMass Research.HFDilation.repulsionKernel u
+def Research.HFSpatialCoulomb.PreservesPotentialAE.{u_1} : {N : Type u_1} →
+  [Fintype N] →
+    (Research.HFSpatialCoulomb.Position ≃ᵃⁱ[ℝ] Research.HFSpatialCoulomb.Position) →
+      (N → ℝ) → (N → Research.HFSpatialCoulomb.Position) → Prop :=
+fun {N} [Fintype N] T Z A =>
+  (fun x => Research.HFSpatialCoulomb.nuclearPotential Z A (T x)) =ᵐ[MeasureTheory.volume]
+    Research.HFSpatialCoulomb.nuclearPotential Z A
+Research.HFSobolev.physical_injective.{u_1} (ι : Type u_1) [Fintype ι] :
+  Function.Injective ⇑(Research.HFSobolev.physical ι)
+Research.HFMollification.smoothCore_dense.{u_1} (ι : Type u_1) [Fintype ι] :
+  Dense (Research.HFMollification.SmoothCore ι)
+Research.HFFormExtension.coulomb_infinitesimal_form_bound_H1 (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (a : Research.HFFormExtension.Position) (u : Research.HFFormExtension.Domain),
+        MeasureTheory.Integrable (Research.HFFormExtension.nuclearDensity a u) MeasureTheory.volume ∧
+          ∫ (x : Research.HFFormExtension.Position), Research.HFFormExtension.nuclearDensity a u x ≤
+            ε * Research.HFFormExtension.gradientSquared u + C * Research.HFFormExtension.massSquared u
+Research.HFTwoElectronForms.spin_repulsion_infinitesimal_form_bound_H1.{u_1} {κ : Type u_1} [Fintype κ] (ε : ℝ)
+  (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (u : Research.HFDilation.Configuration → EuclideanSpace ℂ κ)
+        (Du : Research.HFDilation.Coord → Research.HFDilation.Configuration → EuclideanSpace ℂ κ),
+        Research.HFDilation.WeakH1 u Du →
+          MeasureTheory.Integrable (fun x => Research.HFDilation.repulsionKernel x * ‖u x‖ ^ 2) MeasureTheory.volume ∧
+            ∫ (x : Research.HFDilation.Configuration), Research.HFDilation.repulsionKernel x * ‖u x‖ ^ 2 ≤
+              (ε * ∑ i, ∫ (x : Research.HFDilation.Configuration), ‖Du i x‖ ^ 2) +
+                C * ∫ (x : Research.HFDilation.Configuration), ‖u x‖ ^ 2
+Research.HFTwoElectronForms.spin_nuclear_infinitesimal_form_bound_H1.{u_1} {κ : Type u_1} [Fintype κ] (ε : ℝ)
+  (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (a : Research.HFDilation.Position) (i : Fin 2) (u : Research.HFDilation.Configuration → EuclideanSpace ℂ κ)
+        (Du : Research.HFDilation.Coord → Research.HFDilation.Configuration → EuclideanSpace ℂ κ),
+        Research.HFDilation.WeakH1 u Du →
+          MeasureTheory.Integrable (fun x => Research.HFDilation.nuclearKernel a i x * ‖u x‖ ^ 2) MeasureTheory.volume ∧
+            ∫ (x : Research.HFDilation.Configuration), Research.HFDilation.nuclearKernel a i x * ‖u x‖ ^ 2 ≤
+              (ε * ∑ i, ∫ (x : Research.HFDilation.Configuration), ‖Du i x‖ ^ 2) +
+                C * ∫ (x : Research.HFDilation.Configuration), ‖u x‖ ^ 2
+Research.HFTwoElectronForms.spin_coulomb_potential_integrable.{u_1, u_2} {N : Type u_1} {κ : Type u_2} [Fintype N]
+  [Fintype κ] (Z : N → ℝ) (hZ : ∀ (j : N), 0 ≤ Z j) (a : N → Research.HFDilation.Position) (g : ℝ)
+  {u : Research.HFDilation.Configuration → EuclideanSpace ℂ κ}
+  {Du : Research.HFDilation.Coord → Research.HFDilation.Configuration → EuclideanSpace ℂ κ}
+  (hu : Research.HFDilation.WeakH1 u Du) :
+  MeasureTheory.Integrable
+    (fun x =>
+      (-Research.HFTwoElectronForms.nuclearAttraction Z a x + g * Research.HFDilation.repulsionKernel x) * ‖u x‖ ^ 2)
+    MeasureTheory.volume
+Research.HFSlaterDomain.slater_orbitals_have_H1_representatives
+  (φ χ : Research.HFDilation.Position → Research.HFPhysicalClass.Spinor)
+  (hφ : MeasureTheory.MemLp φ 2 MeasureTheory.volume) (hχ : MeasureTheory.MemLp χ 2 MeasureTheory.volume)
+  (hnφ : Research.HFPhysicalClass.orbitalOverlap φ φ = 1) (hnχ : Research.HFPhysicalClass.orbitalOverlap χ χ = 1)
+  (ho : Research.HFPhysicalClass.orbitalOverlap φ χ = 0)
+  {u : Research.HFDilation.Configuration → Research.HFPhysicalClass.PairSpin}
+  {Du : Research.HFDilation.Coord → Research.HFDilation.Configuration → Research.HFPhysicalClass.PairSpin}
+  (hu : Research.HFDilation.WeakH1 u Du) (hslater : u =ᵐ[MeasureTheory.volume] Research.HFPhysicalClass.slater φ χ) :
+  ∃ F G,
+    (∀ (σ : Fin 2), ↑↑((Research.HFSobolev.physical (Fin 3)) (F σ)) =ᵐ[MeasureTheory.volume] fun x => φ x σ) ∧
+      ∀ (σ : Fin 2), ↑↑((Research.HFSobolev.physical (Fin 3)) (G σ)) =ᵐ[MeasureTheory.volume] fun x => χ x σ
+Research.HFWedgeDomain.slater_hasWeakH1_iff (φ χ : Research.HFDilation.Position → Research.HFPhysicalClass.Spinor)
+  (hφ : MeasureTheory.MemLp φ 2 MeasureTheory.volume) (hχ : MeasureTheory.MemLp χ 2 MeasureTheory.volume)
+  (hnφ : Research.HFPhysicalClass.orbitalOverlap φ φ = 1) (hnχ : Research.HFPhysicalClass.orbitalOverlap χ χ = 1)
+  (ho : Research.HFPhysicalClass.orbitalOverlap φ χ = 0) :
+  (∃ Du, Research.HFDilation.WeakH1 (Research.HFPhysicalClass.slater φ χ) Du) ↔
+    Research.HFWedgeDomain.SpinH1 φ ∧ Research.HFWedgeDomain.SpinH1 χ
+Research.HFWedgeDomain.finite_energy_slater_kinetic
+  (φ χ : Research.HFDilation.Position → Research.HFPhysicalClass.Spinor)
+  (hφ : MeasureTheory.MemLp φ 2 MeasureTheory.volume) (hχ : MeasureTheory.MemLp χ 2 MeasureTheory.volume)
+  (hnφ : Research.HFPhysicalClass.orbitalOverlap φ φ = 1) (hnχ : Research.HFPhysicalClass.orbitalOverlap χ χ = 1)
+  (ho : Research.HFPhysicalClass.orbitalOverlap φ χ = 0)
+  {u : Research.HFDilation.Configuration → Research.HFPhysicalClass.PairSpin}
+  {Du : Research.HFDilation.Coord → Research.HFDilation.Configuration → Research.HFPhysicalClass.PairSpin}
+  (hu : Research.HFDilation.WeakH1 u Du) (hslater : u =ᵐ[MeasureTheory.volume] Research.HFPhysicalClass.slater φ χ) :
+  ∃ F G,
+    (∀ (σ : Fin 2), ↑↑((Research.HFSobolev.physical (Fin 3)) (F σ)) =ᵐ[MeasureTheory.volume] fun x => φ x σ) ∧
+      (∀ (σ : Fin 2), ↑↑((Research.HFSobolev.physical (Fin 3)) (G σ)) =ᵐ[MeasureTheory.volume] fun x => χ x σ) ∧
+        Research.HFDilation.kinetic Du =
+          1 / 2 * (Research.HFWedgeDomain.orbitalGradientSquared F + Research.HFWedgeDomain.orbitalGradientSquared G)
+Research.HFUnboundedCoulomb.coulombOperator_domain_iff.{u_1} {N : Type u_1} [Fintype N] (s : ℝ) (hs : 0 < s) (Z : N → ℝ)
+  (hZ : ∀ (j : N), 0 ≤ Z j) (A : N → Research.HFUnboundedCoulomb.Position) (x : ↥Research.HFCoulombOperator.Physical) :
+  x ∈ (Research.HFUnboundedCoulomb.coulombOperator s hs Z hZ A).domain ↔
+    ∃ u f,
+      (Research.HFSobolev.physical (Fin 3)) u = x ∧
+        ∀ (v : Research.HFFormExtension.Domain),
+          ((Research.HFCoulombOperator.coulombForm s Z A) u) v = inner ℝ f ((Research.HFSobolev.physical (Fin 3)) v)
+Research.HFActualGround.exists_simple_isolated_negative_ground.{u_1} {N : Type u_1} [Fintype N] (s : ℝ) (hs : 0 < s)
+  (Z : N → ℝ) (hZ : ∀ (j : N), 0 ≤ Z j) (A : N → Research.HFFormExtension.Position) (hpos : ∃ j, 0 < Z j) :
+  ∃ ε g φ,
+    ε < 0 ∧
+      0 < g ∧
+        Research.HFFormExtension.massSquared φ = 1 ∧
+          Research.HFCoulombGap.IsWeakEigenstate s Z A ε φ ∧
+            (∀ (v : Research.HFFormExtension.Domain),
+                ε * Research.HFFormExtension.massSquared v ≤ ((Research.HFCoulombOperator.coulombForm s Z A) v) v) ∧
+              (∀ (v : Research.HFFormExtension.Domain),
+                  Research.HFCoulombGap.IsWeakEigenstate s Z A ε v → ∃ c, v = c • φ) ∧
+                ∀ (v : Research.HFFormExtension.Domain),
+                  inner ℂ ((Research.HFSobolev.physical (Fin 3)) φ) ((Research.HFSobolev.physical (Fin 3)) v) = 0 →
+                    (ε + g) * Research.HFFormExtension.massSquared v ≤
+                      ((Research.HFCoulombOperator.coulombForm s Z A) v) v
+Research.HFActualGround.exists_analytic_global_HF_minimum.{u_1} {N : Type u_1} [Fintype N] (s : ℝ) (hs : 0 < s)
+  (Z : N → ℝ) (hZ : ∀ (j : N), 0 ≤ Z j) (A : N → Research.HFFormExtension.Position) (hpos : ∃ j, 0 < Z j) :
+  ∃ ε < 0,
+    ∃ lam0,
+      0 < lam0 ∧
+        ∃ E,
+          ContDiffAt ℝ ⊤ E 0 ∧
+            E 0 = 2 * ε ∧
+              ∀ (lam : ℝ),
+                0 ≤ lam →
+                  lam ≤ lam0 →
+                    ∃ p,
+                      Research.HFDilationVariational.hfEnergy Z A s lam p = E lam ∧
+                        ∀ (q : Research.HFDilationVariational.HFState),
+                          E lam ≤ Research.HFDilationVariational.hfEnergy Z A s lam q
+Research.HFClosedShell.exists_closedShell_global_HF_minimum.{u_1} {N : Type u_1} [Fintype N] (s : ℝ) (hs : 0 < s)
+  (Z : N → ℝ) (hZ : ∀ (j : N), 0 ≤ Z j) (A : N → Research.HFVirtualSpace.Position) (hpos : ∃ j, 0 < Z j) :
+  ∃ lam0,
+    0 < lam0 ∧
+      ∀ (lam : ℝ),
+        0 ≤ lam →
+          lam ≤ lam0 →
+            ∃ p ψ,
+              Research.HFFormExtension.massSquared ψ = 1 ∧
+                (∀ (q : Research.HFDilationVariational.HFState),
+                    Research.HFDilationVariational.hfEnergy Z A s lam p ≤
+                      Research.HFDilationVariational.hfEnergy Z A s lam q) ∧
+                  ∀ (F : Research.HFCoulombInteraction.SpinFrame),
+                    Research.HFNonlinear.CoulombModel.occupiedGram F = 1 →
+                      Research.HFVirtualSpace.GroundReference.frameEnergy lam F =
+                          Research.HFDilationVariational.hfEnergy Z A s lam p →
+                        ∃ S,
+                          S.conjTranspose * S = 1 ∧
+                            F = Research.HFNonlinear.CoulombModel.mixedFrame (Research.HFClosedShell.closedFrame ψ) S
+Research.HFExactOperator.coulombOperator_domain_iff.{u_1} {N : Type u_1} [Fintype N] (s : ℝ) (hs : 0 < s) (lam : ℝ)
+  (hlam : 0 ≤ lam) (Z : N → ℝ) (hZ : ∀ (j : N), 0 ≤ Z j) (A : N → Research.HFTensorSpectral.Position)
+  (x : ↥Research.HFExactOperator.Physical) :
+  x ∈ (Research.HFExactOperator.coulombOperator s hs lam hlam Z hZ A).domain ↔
+    ∃ U f,
+      Research.HFExactOperator.inclusion U = x ∧
+        ∀ (V : ↥Research.HFExactPhysicalSpace.fermionicSpace),
+          ((Research.HFExactProtection.physicalForm s lam Z A) ↑U) ↑V =
+            (inner ℂ f (Research.HFExactOperator.inclusion V)).re
+Research.HFExactIsolation.isolated_simple_ground.{u_1} {N : Type u_1} [Fintype N] {s lam E gap : ℝ} {Z : N → ℝ}
+  {A : N → Research.HFTensorSpectral.Position} (hs : 0 < s) (hlam : 0 ≤ lam) (hZ : ∀ (j : N), 0 ≤ Z j)
+  (p : Research.HFExactIsolation.Minimum s lam E gap Z A) (hgap : 0 < gap) :
+  Research.HFExactIsolation.IsolatedSimpleGround (Research.HFExactOperator.coulombOperator s hs lam hlam Z hZ A) E gap
+    (Research.HFExactOperator.inclusion (Research.HFExactPhysicalSpace.stateDomain p.state))
+Research.HFIntrinsicRegularity.correlationCoefficient_analytic.{u_1} {N : Type u_1} [Fintype N] (s : ℝ) (hs : 0 < s)
+  (Z : N → ℝ) (hZ : ∀ (j : N), 0 ≤ Z j) (A : N → Research.HFVirtualSpace.Position) (hpos : ∃ j, 0 < Z j) :
+  ContDiffAt ℝ ⊤ (Research.HFIntrinsicCoefficient.correlationCoefficient Z A) s
+Research.HFCorrelationKinetic.exists_actual_kinetic_difference_expansion.{u_1} {N : Type u_1} [Fintype N] (s : ℝ)
+  (hs : 0 < s) (Z : N → ℝ) (hZ : ∀ (j : N), 0 ≤ Z j) (A : N → Research.HFVirtualSpace.Position) (hpos : ∃ j, 0 < Z j) :
+  ∃ δ,
+    0 < δ ∧
+      ∃ R,
+        ContDiffAt ℝ ⊤ R 0 ∧
+          ∀ (lam : ℝ),
+            0 ≤ lam →
+              lam < δ →
+                ∃ u v,
+                  (∀ (w : Research.HFDilationVariational.CorrelatedState),
+                      Research.HFDilationVariational.correlatedEnergy Z A s lam u ≤
+                        Research.HFDilationVariational.correlatedEnergy Z A s lam w) ∧
+                    (∀ (w : Research.HFDilationVariational.HFState),
+                        Research.HFDilationVariational.hfEnergy Z A s lam v ≤
+                          Research.HFDilationVariational.hfEnergy Z A s lam w) ∧
+                      Research.HFDilation.kinetic (↑u).2 - Research.HFDilation.kinetic (↑v).2 =
+                        lam ^ 2 * deriv (Research.HFIntrinsicCoefficient.correlationCoefficient Z A) s + lam ^ 3 * R lam
+Research.HFCorrelationBounds.correlationCoefficient_lower.{u_1} {N : Type u_1} [Fintype N] {s : ℝ} {Z : N → ℝ}
+  {A : N → Research.HFCorrelationBounds.Position} (r : Research.HFVirtualSpace.GroundReference s Z A) (hs : 0 < s)
+  (hZ : ∀ (j : N), 0 ≤ Z j) (G : r.OrthogonalGap) :
+  -‖Research.HFExactMinimum.forcing r hs hZ G‖ ^ 2 ≤ Research.HFIntrinsicCoefficient.correlationCoefficient Z A s
+Research.HFCorrelationBounds.correlationCoefficient_upper.{u_1} {N : Type u_1} [Fintype N] {s : ℝ} {Z : N → ℝ}
+  {A : N → Research.HFCorrelationBounds.Position} (r : Research.HFVirtualSpace.GroundReference s Z A) (hs : 0 < s)
+  (hZ : ∀ (j : N), 0 ≤ Z j) (G : r.OrthogonalGap) (v : Research.HFCorrelationBounds.OneDomain)
+  (hv : Research.HFClosedShellResponse.orbitalMass v = 1) (ho : (Research.HFVirtualSpace.massOverlap r.orbital) v = 0) :
+  Research.HFIntrinsicCoefficient.correlationCoefficient Z A s ≤
+    -(Research.HFCoulombMixing.coupling r.orbital v ^ 2 /
+        (2 * (((Research.HFCoulombOperator.coulombForm s Z A) v) v - r.energy)))
+Research.HFRationalResonance.exists_rational_resonant_and_detuned_geometry :
+  ∃ s,
+    ∃ (hs : 0 < s),
+      ∃ K,
+        s < 1 ∧
+          0 < K ∧
+            ∀ (L : ℝ),
+              0 < L →
+                ∃ a b v,
+                  0 < a ∧
+                    0 < b ∧
+                      Research.HFFormExtension.massSquared v = 1 ∧
+                        (Research.HFVirtualSpace.massOverlap
+                                (Research.HFClusterLowMode.paperReference 1 ⋯ ↑a ↑b).orbital)
+                              v =
+                            0 ∧
+                          0 < Research.HFClusterLowMode.excess (Research.HFClusterLowMode.paperReference 1 ⋯ ↑a ↑b) v ∧
+                            0 <
+                                Research.HFCoulombMixing.coupling
+                                  (Research.HFClusterLowMode.paperReference 1 ⋯ ↑a ↑b).orbital v ∧
+                              L *
+                                    Research.HFClusterLowMode.excess
+                                      (Research.HFClusterLowMode.paperReference 1 ⋯ ↑a ↑b) v <
+                                  Research.HFCoulombMixing.coupling
+                                      (Research.HFClusterLowMode.paperReference 1 ⋯ ↑a ↑b).orbital v ^
+                                    2 ∧
+                                ∃ _Ghi Glo,
+                                  ‖Research.HFExactMinimum.forcing (Research.HFClusterLowMode.paperReference s hs ↑a ↑b)
+                                        hs Research.HFClusterLowMode.paperCharges_nonnegative Glo‖ ≤
+                                    K
+Research.HFActualCoefficientDrop.exists_positive_rational_geometry_with_coefficient_drop :
+  ∃ a b s,
+    0 < a ∧
+      0 < b ∧
+        0 < s ∧
+          s < 1 ∧
+            Research.HFIntrinsicCoefficient.correlationCoefficient Research.HFClusterLowMode.paperCharges
+                (Research.HFClusterLowMode.paperGeometry ↑a ↑b) 1 <
+              Research.HFIntrinsicCoefficient.correlationCoefficient Research.HFClusterLowMode.paperCharges
+                (Research.HFClusterLowMode.paperGeometry ↑a ↑b) s
+def Research.HFClusterLowMode.paperCharges : Fin 1 ⊕ Fin 3 → ℝ :=
+Research.HFClusterSeparation.charges (fun x => 2) Research.HFTrimerBalance.unitCharges
+def Research.HFClusterLowMode.paperGeometry : ℝ → ℝ → Fin 1 ⊕ Fin 3 → Research.HFClusterLowMode.Position :=
+fun R r => Research.HFClusterSeparation.positions R (fun x => 0) (Research.HFTrimerBalance.paperTrimerPositions r)
+def Research.HFScaledPaperGeometry.baseIntegerCharges : Research.HFScaledPaperGeometry.Nucleus → ℕ :=
+Sum.elim (fun x => 2) fun x => 1
+def Research.HFScaledPaperGeometry.integerCharges : ℕ → Research.HFScaledPaperGeometry.Nucleus → ℕ :=
+fun M j => M * Research.HFScaledPaperGeometry.baseIntegerCharges j
+Research.HFScaledPaperGeometry.paperGeometry_rational (R r : ℚ) (j : Fin 1 ⊕ Fin 3) (i : Fin 3) :
+  ∃ a, Research.HFClusterLowMode.paperGeometry (↑R) (↑r) j i = ↑a
+Research.HFDilation.physical_energy_scaling.{u_1, u_2} {F : Type u_1} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {N : Type u_2} [Fintype N] (Z : N → ℝ) (A : N → Research.HFDilation.Position)
+  (u : Research.HFDilation.Configuration → F) (Du : Research.HFDilation.Coord → Research.HFDilation.Configuration → F)
+  {s lam : ℝ} (hs : 0 < s) (hlam : 0 < lam) :
+  Research.HFDilation.coulombEnergy (fun j => Z j / lam) (fun j => (lam / s) • A j) 1 1
+      (Research.HFDilation.dilate (s / lam) u) (Research.HFDilation.dilateGradient (s / lam) Du) =
+    s / lam ^ 2 * Research.HFDilation.coulombEnergy Z A s lam u Du
+Research.HFDilationVariational.correlated_minimum_scaling.{u_1} {N : Type u_1} [Fintype N] (Z : N → ℝ)
+  (A : N → Research.HFDilation.Position) {s lam : ℝ} (hs : 0 < s) (hlam : 0 < lam)
+  (u : Research.HFDilationVariational.CorrelatedState) :
+  Research.HFDilationVariational.IsGlobalMinimum (Research.HFDilationVariational.correlatedEnergy Z A s lam) u ↔
+    Research.HFDilationVariational.IsGlobalMinimum
+      (Research.HFDilationVariational.correlatedEnergy (fun j => Z j / lam) (fun j => (lam / s) • A j) 1 1)
+      ((Research.HFDilationVariational.correlatedDilation (s / lam) ⋯) u)
+Research.HFDilationVariational.hf_minimum_scaling.{u_1} {N : Type u_1} [Fintype N] (Z : N → ℝ)
+  (A : N → Research.HFDilation.Position) {s lam : ℝ} (hs : 0 < s) (hlam : 0 < lam)
+  (u : Research.HFDilationVariational.HFState) :
+  Research.HFDilationVariational.IsGlobalMinimum (Research.HFDilationVariational.hfEnergy Z A s lam) u ↔
+    Research.HFDilationVariational.IsGlobalMinimum
+      (Research.HFDilationVariational.hfEnergy (fun j => Z j / lam) (fun j => (lam / s) • A j) 1 1)
+      ((Research.HFDilationVariational.hfDilation (s / lam) ⋯) u)
+Research.HFDilationVariational.kinetic_difference_scaling (u : Research.HFDilationVariational.CorrelatedState)
+  (v : Research.HFDilationVariational.HFState) {s lam : ℝ} (hs : 0 < s) (hlam : 0 < lam) :
+  Research.HFDilation.kinetic (↑((Research.HFDilationVariational.correlatedDilation (s / lam) ⋯) u)).2 -
+      Research.HFDilation.kinetic (↑((Research.HFDilationVariational.hfDilation (s / lam) ⋯) v)).2 =
+    (s / lam) ^ 2 * (Research.HFDilation.kinetic (↑u).2 - Research.HFDilation.kinetic (↑v).2)
+Research.HFMinimizerBound.scaled_bound_for_all_minima.{u_1} {N : Type u_1} [Fintype N] (s : ℝ) (hs : 0 < s) (Z : N → ℝ)
+  (A : N → Research.HFVirtualSpace.Position) (d lam : ℝ) (hlam : 0 < lam)
+  (hmin :
+    ∀ (u : Research.HFDilationVariational.CorrelatedState) (v : Research.HFDilationVariational.HFState),
+      Research.HFDilationVariational.IsGlobalMinimum (Research.HFDilationVariational.correlatedEnergy Z A s lam) u →
+        Research.HFDilationVariational.IsGlobalMinimum (Research.HFDilationVariational.hfEnergy Z A s lam) v →
+          Research.HFDilation.kinetic (↑u).2 - Research.HFDilation.kinetic (↑v).2 ≤ -d * lam ^ 2)
+  (u : Research.HFDilationVariational.CorrelatedState) (v : Research.HFDilationVariational.HFState)
+  (hu :
+    Research.HFDilationVariational.IsGlobalMinimum
+      (Research.HFDilationVariational.correlatedEnergy (fun j => Z j / lam) (fun j => (lam / s) • A j) 1 1) u)
+  (hv :
+    Research.HFDilationVariational.IsGlobalMinimum
+      (Research.HFDilationVariational.hfEnergy (fun j => Z j / lam) (fun j => (lam / s) • A j) 1 1) v) :
+  Research.HFDilation.kinetic (↑u).2 - Research.HFDilation.kinetic (↑v).2 ≤ -(s ^ 2 * d)
+Research.HFFullCounterexample.scale_certificate (F : Research.HFScaledPaperGeometry.PaperFamily) {lam : ℝ}
+  (hlam : 0 < lam) (C : Research.HFFullCounterexample.AuxiliaryCertificate F lam) :
+  Research.HFFullCounterexample.CertifiedSystem (fun j => Research.HFClusterLowMode.paperCharges j / lam)
+    (fun j => (lam / ↑F.q) • Research.HFClusterLowMode.paperGeometry (↑F.R) (↑F.r) j) (↑F.q ^ 2 * F.margin)
+
+EXIT_CODE=0
+ELAPSED_SECONDS=6.430045134999091
