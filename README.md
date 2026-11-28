@@ -8,10 +8,6 @@
 
 Felix Dongting Fei: Conceptualization; Methodology; Validation; Supervision; Project administration; Writing – review & editing. The author selected the research question, formulated the scientific objectives and strategy, set the verification criteria, directed the investigation and the extension to lower-charge systems, reviewed the results, integrated the findings, and revised the manuscript.
 
-## AI disclosure
-
-I used OpenAI ChatGPT (GPT-6 Astra Pro) and Codex (GPT-6.2 Astra) for literature analysis, proof development and checking, and numerical and verification code. ChatGPT assisted manuscript preparation. I directed the research and reviewed and revised the manuscript. The main theorem was verified in Lean.
-
 ## Reproduction
 
 Install Lean via elan. The toolchain is pinned in `lean/lean-toolchain` and dependency commits in `lean/lake-manifest.json`. Run in a fresh checkout:
