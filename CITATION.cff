@@ -10,6 +10,8 @@ authors:
     orcid: "https://orcid.org/0009-0000-8891-7101"
 preferred-citation:
   type: unpublished
+  doi: "10.5281/zenodo.24629774"
+  url: "https://zenodo.org/records/24629774"
   title: "A Coulombic Disproof of the Hartree–Fock Kinetic-Energy Conjecture"
   year: 2026
   authors:

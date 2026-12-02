@@ -2,22 +2,35 @@
 
 - Felix Dongting Fei · [ORCID 0009-0000-8891-7101](https://orcid.org/0009-0000-8891-7101)
 
-[Preprint (PDF)](preprint.pdf) · Version 1.0.1
+[Preprint (PDF)](preprint.pdf) · [Zenodo record](https://doi.org/10.5281/zenodo.24629774) · Repository release 1.0.1
+
+This repository contains the continuum Coulomb counterexample, its Lean proof, and the separate finite-basis calculations accompanying the preprint.
+
+## Materials
+
+- [Supplementary material](supplement.pdf)
+- [Lean proof and verification](lean/README.md)
+- [Numerical calculations and data audit](numerics/README.md)
+
+## Reproduction
+
+Install [Elan](https://github.com/leanprover/elan), Git, and Python 3. From a fresh checkout:
+
+```sh
+cd lean
+lake exe cache get
+python3 verify.py
+```
+
+The [Lean guide](lean/README.md) identifies the theorem, pinned dependencies, and verification records. The [numerical guide](numerics/README.md) gives environment setup, data checks, figure generation, and recalculation commands.
+
+## Citation
+
+Please cite the preprint DOI [10.5281/zenodo.24629774](https://doi.org/10.5281/zenodo.24629774). [CITATION.cff](CITATION.cff) supplies the author and citation metadata.
 
 ## Author contributions
 
 Felix Dongting Fei: Conceptualization; Methodology; Validation; Supervision; Project administration; Writing – review & editing. The author selected the research question, formulated the scientific objectives and strategy, set the verification criteria, directed the investigation and the extension to lower-charge systems, reviewed the results, integrated the findings, and revised the manuscript.
-
-## Reproduction
-
-Install Lean via elan. The toolchain is pinned in `lean/lean-toolchain` and dependency commits in `lean/lake-manifest.json`. Run in a fresh checkout:
-
-```sh
-cd lean
-python3 verify.py
-```
-
-Numerical inputs, archived outputs and scripts are in `numerics/`. From that directory, install `requirements.txt`, then run `python3 code/audit_data.py`.
 
 ## Licenses
 
